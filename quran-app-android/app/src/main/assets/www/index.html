@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Al-Quran Digital – Studio Maqomat</title>
+<meta name="description" content="Baca Al-Quran lengkap dengan terjemahan Bahasa Indonesia, suara Qori, studio rekaman, auto-tune maqomat, dan efek akustik."/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --primary:#064e3b; --primary-light:#ecfdf5; --secondary:#fed65b;
+  --surface:#fbf9f5; --on-surface:#1b1c1a;
+  --green-screen:#2e7d32;
+}
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+body { font-family:'Plus Jakarta Sans',sans-serif; background:#fbf9f5; color:#1b1c1a;
+  min-height:100dvh; overscroll-behavior:none; }
+.arabic-text { font-family:'Scheherazade New','Traditional Arabic',serif; direction:rtl; }
+.arabic-name { font-family:'Scheherazade New','Traditional Arabic',serif; }
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
+
+/* Header glass */
+.glass-header { background:rgba(6,78,59,0.92); backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px); }
+
+/* Bottom Nav */
+.bottom-nav { background:rgba(6,78,59,0.97); backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px); }
+.nav-item { display:flex; flex-direction:column; align-items:center;
+  color:rgba(255,255,255,0.5); padding:8px 12px; border-radius:16px;
+  transition:all .2s; cursor:pointer; border:none; background:none; font-family:inherit; }
+.nav-item span.material-symbols-outlined { font-size:22px; }
+.nav-item span.nav-label { font-size:10px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; margin-top:3px; }
+.nav-active { color:#fed65b !important; background:rgba(255,255,255,0.12) !important; }
+
+/* Buttons */
+.btn-primary { background:var(--primary); color:#fff; font-weight:600;
+  border:none; cursor:pointer; transition:all .15s; }
+.btn-primary:hover { opacity:.9; }
+.btn-primary:active { transform:scale(.97); }
+.icon-btn { color:rgba(6,78,59,.5); background:none; border:none; cursor:pointer;
+  padding:4px; border-radius:8px; transition:color .15s; display:inline-flex; }
+.icon-btn:hover { color:var(--primary); }
+
+/* Surah + Mode buttons */
+.mode-btn { font-size:13px; font-weight:600; padding:8px 16px; border-radius:12px;
+  border:2px solid transparent; cursor:pointer; display:flex; align-items:center; gap:6px;
+  transition:all .2s; background:#eae8e4; color:#40493d; }
+.active-mode-btn { background:var(--green-screen); color:#fff; border-color:var(--green-screen); }
+
+/* Green screen modes */
+.mode-lush { background:#2e7d32 !important; color:#fff !important; }
+.mode-lush .ayah-row { border-color:rgba(255,255,255,.1) !important; }
+.mode-lush .arabic-text { color:#fff !important; }
+.mode-lush .ayah-row p { color:#fff !important; }
+.mode-contrast { background:#2e7d32 !important; color:#001a02 !important; }
+.mode-contrast .arabic-text { color:#001a02 !important; }
+.mode-contrast .ayah-row p { color:#001a02 !important; }
+
+/* Player bar */
+#player-bar { background:rgba(251,249,245,.95); backdrop-filter:blur(16px);
+  border-top:1px solid rgba(6,78,59,.1); }
+
+/* Reverb btn */
+.reverb-btn { display:flex; align-items:center; gap:10px; padding:12px 14px;
+  border-radius:14px; border:2px solid transparent; cursor:pointer;
+  background:#f5f3ef; transition:all .2s; width:100%; text-align:left; }
+.reverb-active { border-color:var(--primary) !important; background:#ecfdf5 !important; }
+
+/* Qori card */
+.qori-card { transition:all .25s; }
+
+/* Waveform canvas */
+#wave-canvas { width:100%; height:80px; border-radius:12px; background:#f0fdf4; }
+
+/* Animations */
+@keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(6,78,59,.4)} 70%{box-shadow:0 0 0 10px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+.pulse-ring { animation:pulse-ring 1.5s infinite; }
+
+/* scrollbar */
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-thumb { background:#bfcaba; border-radius:4px; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="glass-header fixed top-0 w-full z-50 flex items-center justify-between px-5 h-14">
+  <div class="flex items-center gap-3">
+    <button class="text-white/80 hover:text-white p-1.5 rounded-full" onclick="goBack()">
+      <span id="header-back" class="material-symbols-outlined">menu_book</span>
+    </button>
+    <h1 class="font-bold text-white text-lg tracking-tight">Al-Quran Digital</h1>
+  </div>
+  <div class="flex items-center gap-2">
+    <button onclick="navTo('qori')" class="text-white/70 hover:text-white p-1.5 rounded-full flex items-center">
+      <span class="material-symbols-outlined">record_voice_over</span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════════ PAGE: HOME (Daftar Surat) ════════════ -->
+<div id="page-home" class="pt-16 pb-24 px-4 max-w-2xl mx-auto">
+
+  <!-- Hero card -->
+  <div class="mt-4 mb-6 p-6 rounded-3xl overflow-hidden relative shadow-xl"
+    style="background:linear-gradient(135deg,#064e3b,#0d6b45)">
+    <div class="relative z-10">
+      <span class="text-amber-300 font-bold text-xs uppercase tracking-widest block mb-1">Al-Quran Al-Kareem</span>
+      <h2 class="text-white font-extrabold text-3xl mb-1" id="section-title">Daftar Surat</h2>
+      <p class="text-emerald-200 text-sm">114 Surat dengan teks Arab &amp; terjemahan Bahasa Indonesia</p>
+    </div>
+    <div class="absolute right-4 top-4 opacity-10">
+      <span class="material-symbols-outlined text-white" style="font-size:80px">auto_stories</span>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="relative mb-4">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+    <input id="search-input" type="text" placeholder="Cari nama surat, artinya..."
+      class="w-full bg-white pl-10 pr-4 py-3.5 rounded-2xl border border-gray-200
+             focus:outline-none focus:ring-2 focus:ring-emerald-200 text-sm shadow-sm"/>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="flex gap-2 mb-4 overflow-x-auto pb-1" style="scrollbar-width:none">
+    <button onclick="onSearch('');$('section-title').textContent='Daftar Surat'"
+      class="px-4 py-2 rounded-full bg-emerald-800 text-white text-xs font-bold whitespace-nowrap shadow">Semua Surat</button>
+    <button onclick="filterType('Makkiyah')"
+      class="px-4 py-2 rounded-full bg-amber-100 text-amber-700 text-xs font-bold whitespace-nowrap">Makkiyah</button>
+    <button onclick="filterType('Madaniyah')"
+      class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold whitespace-nowrap">Madaniyah</button>
+  </div>
+
+  <!-- Surah Grid -->
+  <div id="surah-grid" class="space-y-2"></div>
+</div>
+
+<!-- ════════════ PAGE: SURAH READER ════════════ -->
+<div id="page-surah" class="hidden pt-16 pb-36 max-w-2xl mx-auto transition-colors duration-300">
+
+  <!-- Back + title -->
+  <div class="px-4 py-4 flex items-center gap-3 sticky top-14 z-40 bg-inherit backdrop-blur-sm">
+    <button onclick="goBack()" class="p-2 rounded-full hover:bg-emerald-100 text-emerald-800">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <div class="flex-1 text-center">
+      <h2 id="surah-title" class="font-extrabold text-xl text-emerald-950"></h2>
+      <p id="surah-meta" class="text-xs text-gray-400"></p>
+    </div>
+  </div>
+
+  <!-- Surah Header -->
+  <div class="text-center px-4 mb-6">
+    <div id="surah-arabic-title" class="arabic-name text-5xl font-bold text-emerald-900 mb-1"></div>
+    <p id="surah-meaning" class="text-gray-500 italic text-base mb-4"></p>
+
+    <!-- Mode buttons -->
+    <!-- Mode: Standard (Locked) -->
+    <div class="hidden">
+      <button class="mode-btn active-mode-btn" data-mode="standard" onclick="applyDisplayMode('standard')"></button>
+    </div>
+
+    <!-- Action btns -->
+    <div class="flex flex-wrap justify-center gap-2">
+      <button onclick="togglePlay()"
+        class="btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm shadow-md">
+        <span class="material-symbols-outlined text-base">play_circle</span> Putar Surat
+      </button>
+      <button onclick="downloadSurah()"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold
+               bg-amber-400 text-emerald-950 shadow hover:brightness-95">
+        <span class="material-symbols-outlined text-base">download</span> Download Surat
+      </button>
+    </div>
+  </div>
+
+  <!-- Bismillah -->
+  <div id="bismillah-section" class="mx-4 mb-6 py-7 rounded-3xl bg-emerald-50 text-center">
+    <span class="arabic-text text-4xl font-bold text-emerald-900 leading-loose">
+      بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+    </span>
+  </div>
+
+  <!-- Ayah list -->
+  <div id="ayah-list" class="px-2 space-y-0"></div>
+</div>
+
+<!-- ════════════ PAGE: STUDIO ════════════ -->
+<div id="page-studio" class="hidden pt-16 pb-24 px-4 max-w-2xl mx-auto">
+  <div class="mt-4 mb-6">
+    <span class="text-amber-500 font-bold text-xs uppercase tracking-widest">Studio Rekaman</span>
+    <h2 class="font-extrabold text-3xl text-emerald-950 mt-1">Studio Tartil</h2>
+    <p class="text-gray-500 text-sm mt-1">Rekam, auto-tune, dan tambahkan efek akustik pada tilawah Anda.</p>
+  </div>
+
+  <!-- Waveform -->
+  <div class="bg-emerald-50 rounded-3xl p-4 mb-5 relative">
+    <div class="flex justify-between items-center mb-3">
+      <div class="flex items-center gap-2 bg-white/70 px-3 py-1 rounded-full">
+        <div id="rec-dot" class="w-2 h-2 rounded-full bg-emerald-800"></div>
+        <span id="rec-time" class="text-xs font-bold text-emerald-900">00:00</span>
+      </div>
+      <div class="flex gap-2">
+        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md">STEREO</span>
+        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md">48KHz</span>
+      </div>
+    </div>
+    <canvas id="wave-canvas" width="600" height="80"></canvas>
+    <div class="flex justify-center gap-4 mt-4">
+      <button onclick="toggleRecord()" id="rec-btn"
+        class="btn-primary w-16 h-16 rounded-full flex items-center justify-center shadow-xl pulse-ring">
+        <span class="material-symbols-outlined text-4xl">mic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recorded audio result -->
+  <div id="rec-download" class="hidden mb-4">
+    <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="material-symbols-outlined text-emerald-700">audio_file</span>
+        <span class="font-bold text-emerald-900 text-sm">Rekaman Tersimpan</span>
+      </div>
+      <audio id="rec-audio" class="w-full mb-3 rounded-xl" controls></audio>
+      <div class="flex gap-3">
+        <button onclick="downloadRecording()"
+          class="flex-1 btn-primary py-3 rounded-xl flex items-center justify-center gap-2 font-semibold text-sm">
+          <span class="material-symbols-outlined text-lg">download</span> Simpan Rekaman
+        </button>
+        <button onclick="deleteRecording()"
+          class="w-14 h-12 rounded-xl bg-red-50 border border-red-200 text-red-500 flex items-center justify-center hover:bg-red-100 transition-colors flex-shrink-0">
+          <span class="material-symbols-outlined text-xl">delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maqam + Autotune row -->
+  <div class="grid grid-cols-1 gap-4 mb-4">
+    <!-- Maqam -->
+    <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="material-symbols-outlined text-emerald-700">library_music</span>
+        <h3 class="font-bold text-emerald-900">Pilihan Maqomat</h3>
+      </div>
+      <div class="relative">
+        <select id="maqam-select" onchange="selectMaqam(this.value)"
+          class="w-full bg-emerald-50 border-none rounded-xl py-3 px-4 font-semibold
+                 text-emerald-900 focus:ring-2 focus:ring-emerald-300 appearance-none cursor-pointer"></select>
+        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+      </div>
+      <!-- Badge: maqam aktif -->
+      <div id="maqam-active-badge" class="hidden mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"></div>
+      <p class="text-xs text-gray-400 mt-2 flex gap-1 items-center">
+        <span class="material-symbols-outlined text-xs">info</span>
+        Maqomat mengubah karakter nada tilawah secara real-time.
+      </p>
+    </div>
+
+    <!-- Auto-Tune -->
+    <div class="bg-emerald-800 rounded-3xl p-5 text-white">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h3 class="font-bold text-lg">AUTO-TUNE</h3>
+          <p class="text-emerald-300 text-xs">Status: <span id="autotune-status">Aktif</span></p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="autotune-toggle" checked class="sr-only peer" onchange="setAutoTune(this.checked)"/>
+          <div class="w-12 h-6 bg-emerald-600 peer-checked:bg-amber-400 rounded-full transition-colors
+            after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white
+            after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-6"></div>
+        </label>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs font-bold opacity-70 mb-1">
+          <span>Natural</span><span>Perfect Pitch</span>
+        </div>
+        <input id="autotune-range" type="range" min="0" max="100" value="75"
+          class="w-full h-1.5 accent-amber-400 cursor-pointer" oninput="setAutoTuneAmt(this.value)"/>
+        <div class="flex justify-between text-xs mt-1 opacity-60">
+          <span>Intensitas nada maqam</span>
+          <span class="font-bold text-amber-300"><span id="autotune-pct">75</span>%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contoh Suara Pengguna -->
+  <div class="mb-5">
+    <button class="w-full btn-primary py-3 rounded-2xl font-semibold flex items-center justify-center gap-2 bg-amber-500"
+      onclick="openSurah(1);setTimeout(togglePlay,500)">
+      <span class="material-symbols-outlined">play_circle</span> Contoh Suara (Al-Fatihah)
+    </button>
+  </div>
+
+  <!-- Reverb / Efek Ruang -->
+  <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="material-symbols-outlined text-emerald-700">surround_sound</span>
+      <h3 class="font-bold text-emerald-900">Efek Ruang (Reverb)</h3>
+    </div>
+    <div class="space-y-2 mb-5" id="reverb-list">
+      <!-- Rendered by JS -->
+    </div>
+    <div>
+      <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">Intensitas Gema</label>
+      <input type="range" min="0" max="100" value="60" class="w-full h-1.5 accent-emerald-700 cursor-pointer"
+        oninput="setReverbMix(this.value)"/>
+      <div class="flex justify-between text-xs text-gray-400 mt-1"><span>Dry</span><span>Wet</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PAGE: QORI ════════════ -->
+<div id="page-qori" class="hidden pt-16 pb-24 px-4 max-w-2xl mx-auto">
+  <div class="mt-4 mb-6 text-center">
+    <h2 class="font-extrabold text-3xl text-emerald-950">Pilih Suara Qori'</h2>
+    <p class="text-gray-500 text-sm mt-2 max-w-xs mx-auto">Personalisi tilawah Anda dengan suara qori terbaik.</p>
+  </div>
+  <div id="qori-grid" class="space-y-4"></div>
+  <div class="mt-6 p-4 bg-emerald-50 rounded-2xl flex gap-3 items-start border border-emerald-100">
+    <span class="material-symbols-outlined text-emerald-600 mt-0.5">info</span>
+    <div>
+      <h4 class="font-bold text-emerald-800 text-sm">Tentang Rekaman Murrotal</h4>
+      <p class="text-xs text-gray-500 mt-1">Audio bersumber dari Islamic Network CDN, didistribusikan bebas untuk keperluan pendidikan Islam dan bebas hak cipta komersial.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FLOATING PLAYER BAR ════════════ -->
+<div id="player-bar" class="hidden fixed bottom-16 left-0 w-full z-40 px-4 pb-2">
+  <div class="max-w-2xl mx-auto bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl
+    border border-gray-100 p-3 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-emerald-700">music_note</span>
+    </div>
+    <div class="flex-1 min-w-0">
+      <p id="now-playing-surah" class="font-bold text-sm text-emerald-900 truncate"></p>
+      <p id="now-playing-name" class="text-xs text-gray-400 truncate"></p>
+    </div>
+    <button id="play-btn" onclick="togglePlay()"
+      class="w-11 h-11 rounded-full bg-emerald-800 text-white flex items-center justify-center shrink-0 shadow-md">
+      <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">pause</span>
+    </button>
+    <button onclick="setPlayState(false);audioEngine.stopAudio()"
+      class="text-gray-400 hover:text-gray-600">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+</div>
+
+<!-- ════════════ BOTTOM NAV ════════════ -->
+<nav class="bottom-nav fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 pb-safe rounded-t-3xl">
+  <button class="nav-item nav-active" data-tab="home" onclick="navTo('home')">
+    <span class="material-symbols-outlined">menu_book</span>
+    <span class="nav-label">Quran</span>
+  </button>
+  <button class="nav-item" data-tab="studio" onclick="navTo('studio');renderStudio()">
+    <span class="material-symbols-outlined">mic_external_on</span>
+    <span class="nav-label">Studio</span>
+  </button>
+  <button class="nav-item" data-tab="qori" onclick="navTo('qori');renderQoriPage()">
+    <span class="material-symbols-outlined">record_voice_over</span>
+    <span class="nav-label">Qori</span>
+  </button>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script>
+// Inline helpers that reference HTML directly
+function filterType(type){
+  state.searchQ='';
+  $('search-input').value='';
+  $('section-title').textContent=type;
+  const grid=$('surah-grid');
+  grid.innerHTML=SURAHS.filter(s=>s.type===type).map(s=>`
+    <button onclick="openSurah(${s.no})"
+      class="surah-card group bg-white p-4 rounded-2xl flex items-center justify-between
+             hover:bg-emerald-50 transition-all border border-gray-100 hover:border-emerald-200
+             hover:shadow-md active:scale-95 w-full text-left">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-4xl text-yellow-400 opacity-30 absolute"
+            style="font-variation-settings:'FILL' 1">star</span>
+          <span class="font-bold text-emerald-900 text-sm z-10">${s.no}</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-base text-emerald-950">${s.name}</h3>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded
+              ${s.type==='Makkiyah'?'bg-amber-100 text-amber-700':'bg-emerald-100 text-emerald-700'}">
+              ${s.type}</span>
+            <span class="text-xs text-gray-400">${s.ayat} Ayat</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-right shrink-0 ml-2">
+        <p class="arabic-name text-emerald-900 font-bold text-xl">${s.ar}</p>
+        <p class="text-[10px] text-gray-400">${s.meaning}</p>
+      </div>
+    </button>`).join('');
+}
+
+// Build studio reverb buttons after DOM ready
+function buildReverbBtns(){
+  const list=document.getElementById('reverb-list');
+  if(!list) return;
+  list.innerHTML=REVERB_PRESETS.map(p=>`
+    <button id="reverb-${p.id}" onclick="selectReverb('${p.id}')"
+      class="reverb-btn ${p.id==='cathedral'?'reverb-active':''}">
+      <span class="material-symbols-outlined text-emerald-700">${p.icon}</span>
+      <div class="flex-1">
+        <p class="font-bold text-sm text-emerald-900">${p.name}</p>
+        <p class="text-xs text-gray-400">${p.desc}</p>
+      </div>
+      <div class="w-4 h-4 rounded-full border-2 ${p.id==='cathedral'?'bg-emerald-800 border-emerald-800':'border-gray-300'}"></div>
+    </button>`).join('');
+}
+
+window.addEventListener('DOMContentLoaded', buildReverbBtns);
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

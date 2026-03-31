@@ -1,0 +1,37 @@
+# Android build outputs
+quran-app-android/.gradle/
+quran-app-android/app/build/
+quran-app-android/build/
+quran-app-android/local.properties
+quran-app-android/*.iml
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Node modules (if any)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Gradle wrapper jar (keep gradle-wrapper.properties)
+quran-app-android/gradle/wrapper/gradle-wrapper.jar
+
+# Keystore / signing (JANGAN diupload)
+*.jks
+*.keystore
+*.p12
+
+# Release APK
+quran-app-android/app/release/
+*.apk
+*.aab
+
+# Temp / scratch files
+*.tmp
+*.bak
+*.log

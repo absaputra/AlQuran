@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Al-Quran Digital - Daftar Surat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "primary-container": "#064e3b",
+                        "outline-variant": "#bfcaba",
+                        "on-primary-fixed": "#022c22",
+                        "tertiary-fixed": "#acf4a4",
+                        "inverse-on-surface": "#f2f0ed",
+                        "primary": "#064e3b",
+                        "on-secondary-fixed-variant": "#574500",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface": "#fbf9f5",
+                        "on-primary-fixed-variant": "#065f46",
+                        "surface-container-highest": "#e4e2de",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "surface-container-high": "#eae8e4",
+                        "surface-container": "#efeeea",
+                        "outline": "#707a6c",
+                        "inverse-primary": "#88d982",
+                        "on-tertiary-fixed": "#002203",
+                        "secondary-container": "#fed65b",
+                        "surface-bright": "#fbf9f5",
+                        "tertiary-container": "#064e3b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1c1a",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-dim": "#dbdad6",
+                        "on-tertiary-container": "#c8ffbf",
+                        "inverse-surface": "#30312e",
+                        "primary-fixed": "#a3f69c",
+                        "surface-variant": "#e4e2de",
+                        "tertiary": "#064e3b",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#88d982",
+                        "on-secondary-container": "#745c00",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f5f3ef",
+                        "secondary-fixed": "#ffe088",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-surface-variant": "#40493d",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-surface": "#1b1c1a",
+                        "background": "#fbf9f5",
+                        "on-primary-container": "#ecfdf5",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#064e3b",
+                        "tertiary-fixed-dim": "#91d78a"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .arabic-script {
+            font-family: serif;
+            font-size: 1.75rem;
+            line-height: 1.5;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full px-6 h-16 flex items-center justify-between bg-surface/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-emerald-100/50 transition-opacity duration-200 ease-in-out text-emerald-950">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline font-bold tracking-tight text-xl text-emerald-950">Al-Quran Digital</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-emerald-100/50 transition-opacity duration-200 ease-in-out text-emerald-950">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-emerald-100 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a young smiling man with a neat beard wearing a modern kufi cap and clean white garment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuGguWw4PDH7sUjHUNOSZhyAZVhMcFctbzoWYAhtHU6SnoLm8N2GhHxlnqkwWU-o_zHNuEmcnsgHSt7Qo1PqlkIGdS_r2Q3pCQCFAxNaw02OQJf1n9T5UN7facH1qUNKd_Ihe1aLUkLmF6-6M8wUenZZOJNjz_OzaR6huCu2f5Y5BgkOZ2iUDZ3JCyErXHCyO79LUhkl0KpWSF-lAfyzGLmPJyiqohvZmmI3fOFPKP4AMG-kskeo1aP_674kQNW_qv5A-KLoigKiI"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Hero Reading Card -->
+<!-- Search Bar Section -->
+<div class="mb-8 group">
+<div class="relative flex items-center">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-emerald-950/40 group-focus-within:text-emerald-950 transition-colors" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-2xl text-emerald-950 placeholder:text-emerald-950/40 focus:ring-2 focus:ring-primary/20 transition-all font-body text-base shadow-sm group-hover:bg-surface-container-high" placeholder="Cari nama surat..." type="text"/>
+</div>
+</div><section class="relative mb-12 rounded-[2rem] overflow-hidden aspect-[16/7] md:aspect-[21/7] flex items-center p-8 bg-gradient-to-br from-[#064e3b] to-[#065f46] text-on-primary shadow-xl">
+<div class="relative z-10 w-full md:w-2/3">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-headline font-bold text-sm tracking-wider uppercase opacity-90">Terakhir Dibaca</span>
+</div>
+<h2 class="font-headline font-extrabold text-3xl md:text-4xl mb-2">Al-Baqarah</h2>
+<p class="font-body opacity-80 mb-6">Ayat No: 145</p>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:scale-105 transition-transform">
+                Lanjutkan Membaca
+                <span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none">
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&amp;w=500&amp;auto=format&amp;fit=crop')] bg-cover bg-center" data-alt="abstract artistic background with golden islamic geometric patterns and intricate arabesque designs on deep green texture"></div>
+</div>
+</section>
+<!-- Quick Filters -->
+<div class="flex gap-3 mb-8 overflow-x-auto no-scrollbar pb-2">
+<button class="px-5 py-2.5 rounded-full bg-[#064e3b] text-on-primary font-bold whitespace-nowrap shadow-md">Semua Surat</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-semibold whitespace-nowrap hover:bg-surface-container-high transition-colors">Makkiyah</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-semibold whitespace-nowrap hover:bg-surface-container-high transition-colors">Madaniyah</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-semibold whitespace-nowrap hover:bg-surface-container-high transition-colors">Juz Amma</button>
+</div>
+<!-- Surah Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Surah Card 1 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">1</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">Al-Fatihah</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary bg-secondary-container/30 px-2 py-0.5 rounded">Makkiyah</span>
+<span class="text-xs font-medium text-stone-400">7 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">الفاتحة</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Pembukaan</p>
+</div>
+</div>
+<!-- Surah Card 2 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">2</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">Al-Baqarah</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Madaniyah</span>
+<span class="text-xs font-medium text-stone-400">286 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">البقرة</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Sapi Betina</p>
+</div>
+</div>
+<!-- Surah Card 3 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">3</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">Ali 'Imran</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Madaniyah</span>
+<span class="text-xs font-medium text-stone-400">200 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">آل عمران</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Keluarga Imran</p>
+</div>
+</div>
+<!-- Surah Card 4 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">4</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">An-Nisa'</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Madaniyah</span>
+<span class="text-xs font-medium text-stone-400">176 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">النساء</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Wanita</p>
+</div>
+</div>
+<!-- Surah Card 5 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">5</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">Al-Ma'idah</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">Madaniyah</span>
+<span class="text-xs font-medium text-stone-400">120 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">المائدة</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Hidangan</p>
+</div>
+</div>
+<!-- Surah Card 6 -->
+<div class="group bg-surface-container-lowest p-5 rounded-[1.5rem] flex items-center justify-between hover:bg-surface-container-low transition-all duration-300 relative border border-transparent hover:border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary opacity-20 absolute rotate-45" data-icon="star">star</span>
+<span class="font-headline font-bold text-emerald-950 z-10">6</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-emerald-950">Al-An'am</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary bg-secondary-container/30 px-2 py-0.5 rounded">Makkiyah</span>
+<span class="text-xs font-medium text-stone-400">165 Ayat</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="arabic-script text-emerald-950 font-bold">الأنعام</p>
+<p class="text-[10px] font-semibold text-stone-400 uppercase tracking-tighter">Binatang Ternak</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-[2rem]">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-emerald-100/50 text-emerald-950 rounded-2xl px-5 py-2 scale-105 transition-transform group" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Studio -->
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-emerald-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="mic_external_on">mic_external_on</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Studio</span>
+</a>
+<!-- Qori -->
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-emerald-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="record_voice_over">record_voice_over</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Qori</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-emerald-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Settings</span>
+</a>
+</nav>
+<!-- FAB (Contextual for Home: Quick Read) -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-[#064e3b] text-on-primary rounded-2xl shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="import_contacts">import_contacts</span>
+</button>
+</body></html>

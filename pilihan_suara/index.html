@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Al-Quran Digital - Pengaturan Suara Qori'</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "primary-container": "#064e3b", // Darker Forest Green
+                        "outline-variant": "#bfcaba",
+                        "on-primary-fixed": "#022c22",
+                        "tertiary-fixed": "#acf4a4",
+                        "inverse-on-surface": "#f2f0ed",
+                        "primary": "#064e3b", // Deep Emerald
+                        "on-secondary-fixed-variant": "#574500",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface": "#fbf9f5",
+                        "on-primary-fixed-variant": "#065f46",
+                        "surface-container-highest": "#e4e2de",
+                        "on-tertiary-fixed-variant": "#064e3b",
+                        "surface-container-high": "#eae8e4",
+                        "surface-container": "#efeeea",
+                        "outline": "#707a6c",
+                        "inverse-primary": "#88d982",
+                        "on-tertiary-fixed": "#022c22",
+                        "secondary-container": "#fed65b",
+                        "surface-bright": "#fbf9f5",
+                        "tertiary-container": "#064e3b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1b1c1a",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-dim": "#dbdad6",
+                        "on-tertiary-container": "#d1fae5",
+                        "inverse-surface": "#30312e",
+                        "primary-fixed": "#a7f3d0",
+                        "surface-container-low": "#f5f3ef",
+                        "secondary-fixed": "#ffe088",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-surface-variant": "#40493d",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-surface": "#1b1c1a",
+                        "background": "#fbf9f5",
+                        "on-primary-container": "#d1fae5",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#064e3b",
+                        "tertiary-fixed-dim": "#91d78a"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .qori-card-gradient {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.05) 0%, rgba(251, 249, 245, 1) 100%);
+        }
+        .active-qori-ring {
+            box-shadow: 0 0 0 3px #fed65b;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full px-6 h-16 flex items-center justify-between bg-surface/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-emerald-100/50 transition-opacity duration-200 ease-in-out">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-manrope font-bold tracking-tight text-xl text-primary">Al-Quran Digital</h1>
+</div>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-low flex items-center justify-center border border-primary/20">
+<img alt="Qori Profile" class="w-full h-full object-cover" data-alt="Professional studio portrait of a middle-aged man with a neat beard and traditional cap in soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChlbvA67Zp5Q0-rLT82dqlZKHoJBsXLnX_W9UeEOFNN8depKflp-FB42AD_Cb63AUsPT1Ue8snxHifjz25eULoXAF6mIuQ-7Rv3cg2LRuDWi_jGJWuBBm2TXa0ss1C3KNmOlzhMbCoAIn0nWV67kyYfs3L-b0HMmUCUvNdNin-x-v56gyDU7xH6-xAT1Qms1wQC8mR1jt9umYLguTa9Y3AwPgpU5gpWkfhzjcyRsobkSmnTVzqe7pL8-PP2MeyO_K3cZN-t7S5BG8"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Section Header -->
+<div class="mb-10 text-center">
+<h2 class="font-headline text-3xl font-extrabold text-primary mb-2">Pilih Suara Qori'</h2>
+<p class="text-on-surface-variant max-w-lg mx-auto">Personalisasi pengalaman tadabbur Anda dengan pilihan suara Murrotal terbaik untuk menemani setiap ayat.</p>
+</div>
+<!-- Qori Selection Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Qori 1: Active State -->
+<div class="qori-card-gradient rounded-[2rem] p-6 flex flex-col items-center text-center relative transition-all duration-300 hover:scale-[1.02] active-qori-ring bg-surface-container-lowest">
+<div class="absolute top-4 right-4">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="w-32 h-32 rounded-full mb-6 overflow-hidden ring-4 ring-primary/10">
+<img alt="Mishary Rashid Alafasy" class="w-full h-full object-cover" data-alt="Close-up portrait of a famous Qari with a warm smile and serene expression wearing a white thobe and ghutra" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwXscMtqVRzlIx4S6VHGyoHX5J_ZJrwrOrWswJlkjjSBZLSz30AZTAa5U_8j1q-IKnZ-QSkRWVwJdX0KDTX0Hl14XKrkAAPOEGyF8eGNziamcOBT6lifSGREsQm3rqYoMsovRjJE6vtgFZKgvVOA8sYJ6Bl4IQ2bMHD307edKg9LunDnJJUpIpaPzOFu91u9v5QTAc1JDuH1rTyZ4R0ICM4HrnMDbiEuN8-fQuDtmP8hJ6-fUuZyn3J_jQFb-rnw9aoayyfimYRs4"/>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">Mishary Rashid</h3>
+<span class="text-xs font-semibold bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Populer</span>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Dikenal dengan suara bariton yang lembut dan emosional, sangat jernih untuk hafalan.</p>
+<div class="w-full space-y-3">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-on-primary rounded-xl font-semibold transition-all hover:opacity-90 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_circle">play_circle</span>
+                        Dengarkan Sampel
+                    </button>
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-high text-primary rounded-xl font-semibold transition-all hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-[20px]" data-icon="download_for_offline">download_for_offline</span>
+                        Tersimpan Offline
+                    </button>
+</div>
+</div>
+<!-- Qori 2 -->
+<div class="qori-card-gradient rounded-[2rem] p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-[1.02] bg-surface-container-low">
+<div class="w-32 h-32 rounded-full mb-6 overflow-hidden grayscale-[40%] hover:grayscale-0 transition-all ring-4 ring-primary/5">
+<img alt="Abdurrahman as-Sudais" class="w-full h-full object-cover" data-alt="Dignified portrait of an elderly Qari with white beard and gold-trimmed cloak in a soft-focus library setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhCTf0czkw86LqfP4jHE1hPtDW8oh2BQGRu8bOWvOtcRwmQwCVZ0yDdit_TGmsvDTS6U6YbaQyfXXWNlzPUQ3ga_FylUO79F6ZI-4y45mdgfKKPOPrSiQb8fWGsF3CSYi5Xu8XTS1KPM7fJQ0ard8N-aaQMCHS4JiT-XeOb1NmJBp5WyuIKGoC7szjQoxW5k6YjEeS2dy8I9nz5Xsdd8rH2_UVoyp9HWWUrO0RRx2owHKjjx_pqTnkSnwWKrSUxycshBTuf5M8oIo"/>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Abdurrahman Sudais</h3>
+<span class="text-xs font-semibold bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Klasik</span>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Irama khas Masjidil Haram yang penuh energi dan ketegasan dalam setiap makhraj.</p>
+<div class="w-full space-y-3">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest text-primary border border-outline-variant/30 rounded-xl font-semibold transition-all hover:bg-white active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_circle">play_circle</span>
+                        Dengarkan Sampel
+                    </button>
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-on-primary rounded-xl font-semibold transition-all hover:opacity-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Unduh (450MB)
+                    </button>
+</div>
+</div>
+<!-- Qori 3 -->
+<div class="qori-card-gradient rounded-[2rem] p-6 flex flex-col items-center text-center transition-all duration-300 hover:scale-[1.02] bg-surface-container-low">
+<div class="w-32 h-32 rounded-full mb-6 overflow-hidden grayscale-[40%] hover:grayscale-0 transition-all ring-4 ring-primary/5">
+<img alt="Saad Al Ghamdi" class="w-full h-full object-cover" data-alt="Portrait of a young scholarly man with glasses and traditional clothing with a calm and focused demeanor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAExGl1YLau5cOiO1wLyp7D6QQNGhHDsmkVsmFSBGnnZwSurbgcTuQpJAei53YxreUJLMtLINQk8IDFdHH17lek3uUAAN4GFNOccR3quC4eoywSgw_8oxcqdKFPEqoSCbhf2j7Tv_Vit9BJXCzrpaGB9LNmJe5bd0Oehrf6dWiz46dUsz2TAmRxirqr_wto-Zh1bL7TAO5reYTOThbFCxxiDXhLGOLQwRhpTR_A8YzREPg4VjpIg2m0OqOLTT_cpMmLwwMoFAZZB2s"/>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Saad Al Ghamdi</h3>
+<span class="text-xs font-semibold bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Menenangkan</span>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Lantunan yang stabil dan tenang, sangat cocok untuk didengarkan saat waktu istirahat.</p>
+<div class="w-full space-y-3">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest text-primary border border-outline-variant/30 rounded-xl font-semibold transition-all hover:bg-white active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="play_circle">play_circle</span>
+                        Dengarkan Sampel
+                    </button>
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-on-primary rounded-xl font-semibold transition-all hover:opacity-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Unduh (380MB)
+                    </button>
+</div>
+</div>
+</div>
+<!-- Offline Management Info -->
+<div class="mt-12 p-6 bg-primary/5 rounded-[1.5rem] flex items-start gap-4 border border-primary/10">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="info">info</span>
+<div>
+<h4 class="font-bold text-primary mb-1">Penyimpanan Offline</h4>
+<p class="text-sm text-on-surface-variant">Mengunduh suara Qori' memungkinkan Anda mendengarkan tilawah tanpa koneksi internet. Pastikan perangkat Anda memiliki ruang penyimpanan yang cukup.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-[2rem]">
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mic_external_on">mic_external_on</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Studio</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-2xl px-5 py-2 scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="record_voice_over" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Qori</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 px-5 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

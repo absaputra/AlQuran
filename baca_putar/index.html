@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Al-Quran Digital - Detail Surat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#ffffff",
+              "primary-container": "#064e3b", // Deep Emerald/Forest Green
+              "outline-variant": "#bfcaba",
+              "on-primary-fixed": "#022c22",
+              "tertiary-fixed": "#acf4a4",
+              "inverse-on-surface": "#f2f0ed",
+              "primary": "#064e3b", // Deep Emerald/Forest Green
+              "on-secondary-fixed-variant": "#574500",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "surface": "#fbf9f5",
+              "on-primary-fixed-variant": "#064e3b",
+              "surface-container-highest": "#e4e2de",
+              "on-tertiary-fixed-variant": "#0c5216",
+              "surface-container-high": "#eae8e4",
+              "surface-container": "#efeeea",
+              "outline": "#707a6c",
+              "inverse-primary": "#88d982",
+              "on-tertiary-fixed": "#002203",
+              "secondary-container": "#fed65b",
+              "surface-bright": "#fbf9f5",
+              "tertiary-container": "#064e3b",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#1b1c1a",
+              "on-secondary-fixed": "#241a00",
+              "surface-dim": "#dbdad6",
+              "on-tertiary-container": "#c8ffbf",
+              "inverse-surface": "#30312e",
+              "primary-fixed": "#a3f69c",
+              "surface-variant": "#e4e2de",
+              "tertiary": "#064e3b",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#88d982",
+              "on-secondary-container": "#745c00",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f5f3ef",
+              "secondary-fixed": "#ffe088",
+              "secondary-fixed-dim": "#e9c349",
+              "on-surface-variant": "#40493d",
+              "on-secondary": "#ffffff",
+              "secondary": "#735c00",
+              "on-surface": "#1b1c1a",
+              "background": "#fbf9f5",
+              "on-primary-container": "#ecfdf5",
+              "on-tertiary": "#ffffff",
+              "surface-tint": "#064e3b",
+              "tertiary-fixed-dim": "#91d78a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .arabic-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            direction: rtl;
+            line-height: 2.5;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bfcaba; border-radius: 10px; }
+        
+        /* Green Screen Modes - preserved functional bright green as requested */
+        .mode-lush { background-color: #2e7d32 !important; color: #ffffff !important; }
+        .mode-lush .ayah-row { border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .mode-contrast { background-color: #2e7d32 !important; color: #002204 !important; }
+        .mode-contrast .ayah-row { border-bottom: 1px solid rgba(0,0,0,0.1); }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full px-6 h-16 flex items-center justify-between bg-surface/80 dark:bg-emerald-950/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-emerald-100/50 dark:hover:bg-emerald-800/50 rounded-full transition-opacity duration-200 ease-in-out text-emerald-900 dark:text-emerald-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-bold text-emerald-950 dark:text-emerald-50 font-manrope tracking-tight">Al-Quran Digital</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-xs font-bold overflow-hidden">
+<img alt="Qori Profile" data-alt="close-up portrait of a serene man with a neat beard and traditional cap in soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2efgKVA9VfcNZUbExQ7az9_C0CPetLZ82tCPQPuCzWyZx2NHtEf6xuBcZK538SYphKNJ9NxK8GBNn1ik0k7t_0uin4GY4GIToftigkluRV0q0-E_tS_6ygt3IWgp0VPMoeu4V1DovEWOs136OLpa77R2_5GlghnqA23EYvC-LraI19Yvs0AwyaJ-7q6POjvxsjMuu-Ll3H8vMCi7tcHnbm5m1ZQyX1oVxl-fdr7sCpesnSjNxwcnJSFkuAgUWe0HlNSELAl0gOVQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-44 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto min-h-screen">
+<!-- Surah Header Editorial -->
+<div class="mb-12 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container/30 text-on-secondary-container text-xs font-bold mb-4 uppercase tracking-widest">
+                Surah Ke-18 • 110 Ayat
+            </div>
+<h2 class="font-headline text-5xl md:text-6xl font-extrabold text-primary mb-2 tracking-tighter">Al-Kahfi</h2>
+<p class="text-on-surface-variant font-medium text-lg italic">"Gua"</p>
+<!-- Mode Toggle Buttons -->
+<div class="flex flex-wrap justify-center gap-4 mt-8">
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-container-high hover:bg-surface-container-highest transition-all duration-200 text-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="visibility">visibility</span>
+                    Standard Mode
+                </button>
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-950 text-emerald-50 transition-all duration-200 text-sm font-semibold shadow-md hover:bg-emerald-900">
+<span class="material-symbols-outlined text-xl" data-icon="palette">palette</span>
+                    Lush Mode
+                </button>
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-950 text-emerald-50 transition-all duration-200 text-sm font-semibold shadow-md hover:bg-emerald-900">
+<span class="material-symbols-outlined text-xl" data-icon="contrast">contrast</span>
+                    Contrast Mode
+                </button>
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-secondary text-on-secondary transition-all duration-200 text-sm font-semibold shadow-md">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+                    DOWNLOAD FULL SURAT
+                </button>
+</div>
+</div>
+<!-- Bismillah Section -->
+<div class="flex justify-center mb-16 py-10 rounded-3xl bg-surface-container-low">
+<span class="text-4xl md:text-5xl arabic-text font-bold text-emerald-950 tracking-widest">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+</div>
+<!-- Ayah List -->
+<div class="space-y-0">
+<!-- Ayah 1 -->
+<div class="ayah-row group flex flex-col md:flex-row items-center justify-between gap-8 py-10 px-6 rounded-2xl hover:bg-surface-container-low transition-colors duration-300">
+<div class="flex items-center gap-6 w-full md:w-auto">
+<div class="relative flex items-center justify-center w-12 h-12 shrink-0">
+<span class="material-symbols-outlined text-5xl text-secondary/30 absolute opacity-50" data-icon="brightness_5">brightness_5</span>
+<span class="font-headline font-bold text-primary text-lg z-10">1</span>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<p class="text-on-surface text-lg leading-relaxed font-medium">Segala puji bagi Allah yang telah menurunkan Kitab (Al-Qur'an) kepada hamba-Nya dan Dia tidak menjadikannya bengkok;</p>
+<div class="flex gap-4 mt-2">
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="play_circle">play_circle</span>
+</button>
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="bookmark">bookmark</span>
+</button>
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 lg:w-3/5 text-right">
+<span class="arabic-text text-3xl md:text-4xl font-bold text-on-surface leading-loose">الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَلْ لَهُ عِوَجًا ۗ</span>
+</div>
+</div>
+<!-- Ayah 2 -->
+<div class="ayah-row group flex flex-col md:flex-row items-center justify-between gap-8 py-10 px-6 rounded-2xl hover:bg-surface-container-low transition-colors duration-300 bg-surface-container-lowest/50">
+<div class="flex items-center gap-6 w-full md:w-auto">
+<div class="relative flex items-center justify-center w-12 h-12 shrink-0">
+<span class="material-symbols-outlined text-5xl text-secondary/30 absolute opacity-50" data-icon="brightness_5">brightness_5</span>
+<span class="font-headline font-bold text-primary text-lg z-10">2</span>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<p class="text-on-surface text-lg leading-relaxed font-medium">sebagai bimbingan yang lurus, untuk memperingatkan akan siksa yang sangat pedih dari sisi-Nya dan memberikan kabar gembira kepada orang-orang mukmin yang mengerjakan kebajikan bahwa mereka akan mendapat balasan yang baik,</p>
+<div class="flex gap-4 mt-2">
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="play_circle">play_circle</span>
+</button>
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 lg:w-3/5 text-right">
+<span class="arabic-text text-3xl md:text-4xl font-bold text-on-surface leading-loose">قَيِّمًا لِيُنْذِرَ بَأْسًا شَدِيدًا مِنْ لَدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا حَسَنًا</span>
+</div>
+</div>
+<!-- Ayah 3 -->
+<div class="ayah-row group flex flex-col md:flex-row items-center justify-between gap-8 py-10 px-6 rounded-2xl hover:bg-surface-container-low transition-colors duration-300">
+<div class="flex items-center gap-6 w-full md:w-auto">
+<div class="relative flex items-center justify-center w-12 h-12 shrink-0">
+<span class="material-symbols-outlined text-5xl text-secondary/30 absolute opacity-50" data-icon="brightness_5">brightness_5</span>
+<span class="font-headline font-bold text-primary text-lg z-10">3</span>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<p class="text-on-surface text-lg leading-relaxed font-medium">mereka kekal di dalamnya untuk selama-lamanya.</p>
+<div class="flex gap-4 mt-2">
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="play_circle">play_circle</span>
+</button>
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 lg:w-3/5 text-right">
+<span class="arabic-text text-3xl md:text-4xl font-bold text-on-surface leading-loose">مَاكِثِينَ فِيهِ أَبَدًا</span>
+</div>
+</div>
+<!-- Ayah 4 -->
+<div class="ayah-row group flex flex-col md:flex-row items-center justify-between gap-8 py-10 px-6 rounded-2xl hover:bg-surface-container-low transition-colors duration-300 bg-surface-container-lowest/50">
+<div class="flex items-center gap-6 w-full md:w-auto">
+<div class="relative flex items-center justify-center w-12 h-12 shrink-0">
+<span class="material-symbols-outlined text-5xl text-secondary/30 absolute opacity-50" data-icon="brightness_5">brightness_5</span>
+<span class="font-headline font-bold text-primary text-lg z-10">4</span>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<p class="text-on-surface text-lg leading-relaxed font-medium">Dan untuk memperingatkan kepada orang yang berkata, "Allah mempunyai anak."</p>
+<div class="flex gap-4 mt-2">
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="play_circle">play_circle</span>
+</button>
+<button class="text-primary/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 lg:w-3/5 text-right">
+<span class="arabic-text text-3xl md:text-4xl font-bold text-on-surface leading-loose">وَيُنْذِرَ الَّذِينَ قَالُوا اتَّخَذَ اللَّهُ وَلَدًا</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Audio Player -->
+<div class="fixed bottom-0 left-0 w-full z-50 px-4 md:px-8 pb-8">
+<div class="max-w-4xl mx-auto bg-surface/90 dark:bg-emerald-950/90 backdrop-blur-xl rounded-[2rem] shadow-[0_-4px_40px_0_rgba(0,0,0,0.1)] p-4 md:p-6 border border-outline-variant/20">
+<div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+<!-- Info Qori -->
+<div class="flex items-center gap-4 shrink-0">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shadow-lg">
+<img class="w-full h-full object-cover" data-alt="close-up of a high-quality studio microphone with warm ambient studio lighting in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Ef5tLKZydFTaeG3vJOlfZUItgDVAqA7oeyCgEU2QXtXT6986morf6pXulTPrdZC7SjbQQaOV0xZLUL_Oty9GBT2D8OiPbAMYZ3CE0f3PM6eG9JhjVeAQ1Eh_AOBcjia9rebshLLXOQGGlh3dKOcQE1_WQrWQ7KNnchIG7stwR5Papsp1yM0FDcdmWiYKFaBUisCik_qdqTMIoG3acTCkArDbO2Pfeljseq17r1529_R0A2HtNz52SWMae_NpP-DTIQmx0MG3SKI"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary uppercase tracking-widest">Playing Surah</span>
+<h4 class="font-headline font-extrabold text-on-surface leading-tight">Mishary Rashid Alafasy</h4>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex-grow flex flex-col gap-2 w-full">
+<div class="flex items-center justify-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="shuffle">shuffle</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="skip_previous">skip_previous</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-emerald-950 text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="pause" data-weight="fill">pause</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="skip_next">skip_next</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="repeat">repeat</span>
+</button>
+</div>
+<!-- Seekbar -->
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant min-w-[32px]">02:14</span>
+<div class="flex-grow h-1.5 bg-surface-container-highest rounded-full overflow-hidden relative">
+<div class="absolute left-0 top-0 h-full bg-emerald-950 rounded-full w-[35%]"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant min-w-[32px]">12:45</span>
+</div>
+</div>
+<!-- Tools -->
+<div class="hidden md:flex items-center gap-4 shrink-0">
+<button class="p-2 hover:bg-surface-container-high rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-40 flex justify-around items-center px-4 pb-6 pt-3 bg-surface/90 dark:bg-emerald-950/90 backdrop-blur-xl rounded-t-[2rem] shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-emerald-700/70 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-950 text-white rounded-2xl px-5 py-2 scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="mic_external_on" data-weight="fill">mic_external_on</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Studio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-emerald-700/70 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="record_voice_over">record_voice_over</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Qori</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-emerald-700/70 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[11px] font-semibold font-manrope uppercase tracking-wider mt-1">Settings</span>
+</div>
+</nav>
+</body></html>

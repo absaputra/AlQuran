@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <!-- Allow HTTPS APIs -->
+        <domain includeSubdomains="true">api.alquran.cloud</domain>
+        <domain includeSubdomains="true">cdn.islamic.network</domain>
+        <domain includeSubdomains="true">mp3quran.net</domain>
+        <domain includeSubdomains="true">fonts.googleapis.com</domain>
+        <domain includeSubdomains="true">fonts.gstatic.com</domain>
+        <domain includeSubdomains="true">cdn.tailwindcss.com</domain>
+    </domain-config>
+</network-security-config>
